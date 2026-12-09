@@ -7,15 +7,22 @@ app.use(express.json());
 const PORT = 5000;
 
 let innertube;
+
 async function getInnertube() {
-  if (!innertube) {
-    const { Innertube, UniversalCache } = await import('youtubei.js');
-    innertube = await Innertube.create({
-      cache: new UniversalCache(false), // disable cache
-      generate_session_locally: true,
-    });
-  }
-  return innertube;
+    if (!innertube) {
+        const { Innertube, UniversalCache } =
+            await import('youtubei.js');
+
+        innertube = await Innertube.create({
+            cache: new UniversalCache(false),
+            generate_session_locally: false,
+            enable_session_cache: true,
+            client_type: 'WEB',
+            device_category: 'DESKTOP'
+        });
+    }
+
+    return innertube;
 }
 
 function getVideoId(url) {
